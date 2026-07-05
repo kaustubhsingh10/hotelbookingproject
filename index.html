@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayFinder | Premium Hotel Booking Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-hotel brand-icon"></i>
+                <h2>StayFinder</h2>
+            </div>
+
+            <form id="filterForm" class="filter-form" onsubmit="event.preventDefault();">
+                <div class="filter-group">
+                    <label for="searchInput"><i class="fa-solid fa-magnifying-glass"></i> Search</label>
+                    <input type="text" id="searchInput" placeholder="Hotel name or keyword...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="citySelect"><i class="fa-solid fa-location-dot"></i> Select City</label>
+                    <select id="citySelect">
+                        <option value="">All Cities</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gurgaon">Gurgaon</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Noida">Noida</option>
+                        <option value="Pune">Pune</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fa-solid fa-indian-rupee-sign"></i> Price Range (per night)</label>
+                    <div class="price-range-inputs">
+                        <input type="number" id="minPriceInput" placeholder="Min" min="0">
+                        <input type="number" id="maxPriceInput" placeholder="Max" min="0">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="ratingSelect"><i class="fa-solid fa-star"></i> Minimum Rating</label>
+                    <select id="ratingSelect">
+                        <option value="">Any Rating</option>
+                        <option value="3.0">3.0 ★ & above</option>
+                        <option value="4.0">4.0 ★ & above</option>
+                        <option value="4.5">4.5 ★ & above</option>
+                    </select>
+                </div>
+
+                <button type="reset" id="resetBtn" class="btn btn-secondary">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Filters
+                </button>
+            </form>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="welcome-text">
+                    <h1>Explore Accommodations</h1>
+                    <p>Find the best rates across top properties</p>
+                </div>
+                <div class="sort-wrapper">
+                    <label for="sortSelect">Sort By:</label>
+                    <select id="sortSelect">
+                        <option value="">Default Match</option>
+                        <option value="price">Price: Low to High</option>
+                        <option value="-price">Price: High to Low</option>
+                        <option value="-rating">Highest Rated</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="results-meta">
+                <p id="resultsCount">Showing available properties...</p>
+            </div>
+
+            <div id="hotelsGrid" class="hotels-grid">
+                
+                <div class="hotel-card skeleton">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-body">
+                        <div class="skeleton-line title"></div>
+                        <div class="skeleton-line location"></div>
+                        <div class="skeleton-line text"></div>
+                    </div>
+                </div>
+                <div class="hotel-card skeleton">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-body">
+                        <div class="skeleton-line title"></div>
+                        <div class="skeleton-line location"></div>
+                        <div class="skeleton-line text"></div>
+                    </div>
+                </div>
+                <div class="hotel-card skeleton">
+                    <div class="skeleton-image"></div>
+                    <div class="skeleton-body">
+                        <div class="skeleton-line title"></div>
+                        <div class="skeleton-line location"></div>
+                        <div class="skeleton-line text"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pagination-container">
+                <button id="loadMoreBtn" class="btn btn-primary">Load More Hotels</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="closeModalBtn">&times;</button>
+            <div class="modal-hero-img" id="modalImage" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80');">
+                <div class="modal-price-badge"><span id="modalPrice">₹4,500</span>/night</div>
+            </div>
+            <div class="modal-content">
+                <span class="location-badge" id="modalLocation">Goa</span>
+                <h2 id="modalTitle">Regal Crescent Resort</h2>
+                <div class="modal-rating" id="modalRating">
+                    <i class="fa-solid fa-star"></i> 4.7 Standard Rating
+                </div>
+                <p class="modal-description">
+                    Experience world-class hospitality, custom modern amenities, dedicated standard cleaning modules, and proximity to major central business districts and visual locations.
+                </p>
+                <div class="amenities-tags">
+                    <span><i class="fa-solid fa-wifi"></i> Free Wi-Fi</span>
+                    <span><i class="fa-solid fa-square-parking"></i> Parking</span>
+                    <span><i class="fa-solid fa-person-swimming"></i> Pool</span>
+                    <span><i class="fa-solid fa-utensils"></i> Restaurant</span>
+                </div>
+                <button class="btn btn-primary btn-block">Confirm Mock Booking</button>
+            </div>
+        </div>
+    </div>
+<script src="app.js"></script>
+</body>
+</html>
